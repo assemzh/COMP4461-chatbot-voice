@@ -14,8 +14,9 @@ with sr.Microphone() as source:
     try:
         # Using google speech recognition
         print("Text: "+recognizer.recognize_google(audio, language='en-US'))
-        print("Text: "+recognizer.recognize_google(audio, language='zh-CN'))
+        # print("Text: "+recognizer.recognize_google(audio, language='zh-CN'))
         # print("Text: "+recognizer.recognize_google(audio, language='zh-HK'))
+        # print("Text: "+recognizer.recognize_google(audio, language='ru-RU'))
     except sr.RequestError as e:
         print(f"Could not request results from Google Speech Recognition service; {e}")
     except sr.UnknownValueError:

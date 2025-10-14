@@ -3,15 +3,16 @@ from openai import AzureOpenAI
 import pyttsx3
 import speech_recognition as sr
 import threading
+from openai import OpenAI
 
-model_name = "gpt-35-turbo"
+model_name = "gpt-4o-mini"
 
 # STT
 def speech_to_text():
     recognizer = sr.Recognizer()                                    # Initialize recognizer class (for recognizing the speech)
     with sr.Microphone() as source:
         st.info("Listening... Speak now.")
-        try:
+        try: 
             audio = recognizer.listen(source, timeout=5)            # Reading Microphone as source
             st.success("Processing your voice...")
             return recognizer.recognize_google(audio)               # Using google speech recognition
@@ -40,7 +41,7 @@ def chat_with_openai():
         # setting up the OpenAI model
         client = AzureOpenAI(
             api_key=openai_api_key,
-            api_version="2023-12-01-preview",
+            api_version="2025-02-01-preview",
             azure_endpoint="https://hkust.azure-api.net/",
         )
         response = client.chat.completions.create(
